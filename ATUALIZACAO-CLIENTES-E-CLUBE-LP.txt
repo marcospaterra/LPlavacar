@@ -1,0 +1,21 @@
+LP LAVA CAR EXPRESS — CLIENTES E CLUBE LP
+
+Mantida a identidade visual original do site. O AoRaboni foi usado apenas como referência de funcionamento.
+
+- Cadastro automático do cliente no primeiro agendamento, identificado pelo telefone (CPF dispensado).
+- Cadastro do veículo e placa opcional, com histórico vinculado ao cliente.
+- Painel administrativo com abas Clientes e Clube LP.
+- Cupons individuais de 10%, emitidos manualmente pelo administrador, com validade opcional e uso único.
+- Cupom validado pelo telefone do cliente; não pode ser usado por outra pessoa.
+- Agenda continua centralizada na LP LAVACAR, sem cadastro de lavadores.
+
+PUBLICAÇÃO
+1. Faça backup do projeto e do banco.
+2. Supabase > SQL Editor: execute supabase/ATUALIZAR-CLIENTES-E-CLUBE-LP.sql uma vez.
+3. Publique os arquivos deste ZIP no mesmo site Netlify, substituindo os arquivos antigos.
+4. Teste um agendamento com telefone e veículo; confirme a entrada em Clientes.
+5. No painel admin, em Clube LP, selecione o cliente e gere o cupom. Informe o código ao cliente.
+6. Teste o código em um agendamento com o mesmo telefone. O cupom será marcado como usado após a reserva.
+
+O CPF não é solicitado. O telefone é usado como identificador do cadastro.
+O envio automático de WhatsApp pela API oficial não está incluído neste pacote; o painel atual permite abrir conversa preparada.

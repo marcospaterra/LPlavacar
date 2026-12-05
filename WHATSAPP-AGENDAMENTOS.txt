@@ -1,0 +1,21 @@
+LP LAVACAR - AVISO DE AGENDAMENTO PELO WHATSAPP
+
+O formulário agora mostra, após gravar o agendamento com sucesso no Supabase, o botão "Avisar o lavador pelo WhatsApp".
+Ao clicar, abre uma conversa com +55 15 99737-8341 e preenche uma mensagem com:
+- código do agendamento;
+- nome e telefone do cliente;
+- veículo e placa;
+- serviços selecionados;
+- data e horário;
+- valor previsto e cupom;
+- status do pedido.
+
+IMPORTANTE:
+Este fluxo usa o link oficial wa.me. Por segurança e pelas limitações do WhatsApp, a pessoa precisa tocar em ENVIAR no WhatsApp. O site não consegue enviar uma mensagem silenciosamente ou garantir entrega automática sem a WhatsApp Business Platform/Cloud API, conta Meta configurada, token e função segura no servidor.
+
+PUBLICAÇÃO:
+1. Faça backup do deploy atual.
+2. Extraia o ZIP.
+3. Publique o conteúdo da pasta na raiz do site Netlify.
+4. Abra o site e atualize com Ctrl+F5. O cache PWA foi atualizado para a versão lp-lavacar-erp-v6-whatsapp.
+5. Faça um agendamento de teste e clique no botão de WhatsApp da tela de confirmação.

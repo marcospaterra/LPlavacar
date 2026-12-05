@@ -1,0 +1,59 @@
+LP LAVACAR — APLICATIVO DE AGENDAMENTO (MOBILE-FIRST)
+======================================================
+
+ESTA VERSÃO
+-----------
+- Interface mobile-first inspirada no conceito de aplicativo enviado como referência.
+- Navegação inferior fixa no celular: Início, Serviços, Agendar e Contato.
+- Destaque visual vermelho para a ação de agendamento.
+- Layout responsivo também para computadores.
+- Foto real enviada pela LP LAVACAR aplicada à tela inicial.
+- Nome e metadados atualizados para LP LAVACAR.
+- PWA mantido, com cache atualizado para a nova imagem.
+
+INTEGRAÇÃO E DADOS
+------------------
+- O arquivo config.js foi preservado.
+- A conexão Supabase e o fluxo original de consulta de serviços, horários e
+  criação de agendamentos foram mantidos.
+- O painel admin.html, políticas e arquivos SQL foram mantidos sem alterações.
+- Nenhuma tabela ou registro do banco foi recriado ou migrado.
+
+IMPORTANTE: NÃO execute supabase/schema.sql nem ATUALIZAR-PERMISSOES-ADMIN.sql
+novamente no projeto que já está em produção. Eles permanecem no pacote como
+referência do projeto original.
+
+PUBLICAÇÃO NA NETLIFY
+---------------------
+1. Faça backup do site publicado atualmente.
+2. Extraia este ZIP.
+3. Envie para a Netlify o conteúdo desta pasta (a pasta que contém index.html,
+   admin.html, config.js, netlify.toml, _redirects e a pasta assets).
+4. Aguarde o deploy terminar.
+5. No celular, abra o endereço publicado e atualize a página. Para instalar,
+   use “Adicionar à tela inicial” no menu do navegador, quando disponível.
+6. Faça um agendamento de teste e confira se aparece no painel administrativo.
+
+ANTES DE PUBLICAR
+-----------------
+- Confira telefone/WhatsApp, Instagram, endereço e horários.
+- Confira serviços, preços e duração no Supabase/painel administrativo.
+- Teste um agendamento completo em celular e computador.
+- A chave publishable/anon do Supabase no frontend é pública por definição;
+  nunca coloque service_role no navegador. A segurança depende também das RLS.
+
+NOTA
+----
+O menu inferior foi criado somente para navegação entre as áreas que já existem.
+Não foi criado um portal de login, histórico pessoal de reservas ou cadastro
+autenticado de veículos, pois essas funcionalidades não fazem parte do fluxo
+original confirmado neste pacote. Podem ser desenvolvidas depois sem trocar o banco,
+mas exigem definição e implementação próprias.
+
+
+EXCLUSAO DE AGENDAMENTOS NO ADMIN
+- O painel agora permite excluir individualmente cada agendamento.
+- Tambem permite excluir todos os registros da categoria selecionada (Pendentes, Confirmados, Em andamento, Concluidos, Cancelados ou Todos).
+- A exclusao e permanente e exige duas confirmacoes na exclusao em massa.
+- Antes de usar, execute uma vez o arquivo supabase/HABILITAR-EXCLUSAO-AGENDAMENTOS.sql no SQL Editor do Supabase.
+- A policy limita a exclusao a usuarios administradores; os itens do agendamento sao removidos pela FK ON DELETE CASCADE.

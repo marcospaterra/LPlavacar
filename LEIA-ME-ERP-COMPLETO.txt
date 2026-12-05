@@ -1,0 +1,93 @@
+LP LAVA CAR EXPRESS — PACOTE ERP COMPLETO
+==========================================
+
+O QUE FOI ATUALIZADO
+- Site público mantém a identidade visual e o fluxo original de agendamentos.
+- Catálogo público de produtos ativos e com estoque disponível.
+- Painel administrativo com abas: Agendamentos, Serviços, Clientes, Clube LP,
+  Produtos/Estoque, Vendas, Financeiro e Dashboard.
+- Cadastro de produtos com categoria, SKU, código de barras, imagem por URL,
+  custo, preço, estoque e estoque mínimo.
+- Controle de estoque com entradas/saídas/ajustes auditáveis e baixa automática
+  em vendas; cancelamento de venda faz estorno do estoque.
+- Cadastro manual de clientes, telefone como chave única, e-mail opcional e
+  cadastro de veículo/placa.
+- PDV com produtos e serviços, cliente opcional, desconto, pagamento parcial ou
+  total, histórico de vendas e comprovante imprimível.
+- Financeiro com recebimentos efetivos, despesas e abertura/fechamento manual
+  de caixa.
+- Dashboard com indicadores reais do Supabase.
+- PWA atualizado com versão de cache nova.
+
+ARQUIVOS IMPORTANTES
+- index.html: site público e vitrine de produtos.
+- admin.html: painel administrativo.
+- config.js: URL e chave PUBLICÁVEL do Supabase já existente.
+- supabase/ERP-COMPLETO.sql: migração V4 (sem FOREACH), para os módulos do ERP.
+- supabase/schema.sql: esquema base histórico; NÃO executar novamente em uma
+  instalação já existente.
+- supabase/ATUALIZAR-CLIENTES-E-CLUBE-LP.sql: migração anterior de clientes e
+  Clube LP; não executar novamente se já foi aplicada.
+- sw.js: cache PWA com versão atualizada.
+
+PUBLICAÇÃO NO NETLIFY
+1. Faça backup do site atual e do banco Supabase.
+2. No Supabase > SQL Editor, execute UMA VEZ o arquivo
+   supabase/ERP-COMPLETO.sql (versão V4, sem bloco FOREACH). Ele pressupõe que o projeto já possui as tabelas
+   services, customers, customer_vehicles, appointments, coupons e a função
+   public.is_admin() — conforme o pacote original atualizado.
+3. Confirme que seu usuário existe em Authentication > Users e está cadastrado
+   em public.admins. O arquivo CONFIGURAR-ADMIN.txt contém a instrução.
+4. Publique o CONTEÚDO desta pasta na raiz do site Netlify, substituindo os
+   arquivos antigos. Não publique a pasta pai como raiz.
+5. Abra /admin, entre com a conta autorizada e cadastre categorias/produtos.
+6. Faça testes controlados: cadastro de cliente, produto, entrada de estoque,
+   venda de produto, venda de serviço, pagamento, cancelamento/estorno,
+   despesa e fechamento de caixa.
+7. Teste o agendamento público e o Clube LP para confirmar que continuam
+   funcionando após a migração.
+
+INSTALAÇÃO NOVA (SEM BANCO EXISTENTE)
+Se for um projeto Supabase totalmente novo, execute primeiro schema.sql, depois
+ATUALIZAR-CLIENTES-E-CLUBE-LP.sql, depois ERP-COMPLETO.sql. Configure também o
+usuário administrador. Não faça isso sobre uma base de produção já populada:
+schema.sql é a estrutura-base inicial, não uma atualização para produção.
+
+SEGURANÇA E LIMITES
+- A chave em config.js é a chave publicável/anon do Supabase; nunca substitua
+  por service_role.
+- Todas as tabelas do ERP têm RLS e as operações críticas de venda/estoque são
+  executadas por funções transacionais que verificam public.is_admin().
+- Produtos são somente leitura pública quando ativos; escrita é exclusiva do
+  administrador.
+- O catálogo público mostra produtos disponíveis e encaminha a consulta/compra
+  pelo contato da página. O checkout público com pagamento online não está
+  incluído.
+- Imagens de produtos são cadastradas por URL pública; upload direto para
+  Supabase Storage não foi configurado nesta entrega.
+- Pagamentos são registrados manualmente; não há integração com adquirente,
+  maquininha, PIX automático ou conciliação bancária.
+- O caixa é um controle administrativo manual; não substitui sistema fiscal.
+- O comprovante é não fiscal e usa a impressão do navegador.
+- O módulo financeiro separa valores recebidos e despesas pagas. Não declara
+  lucro líquido contábil/fiscal.
+- WhatsApp API oficial, emissão de NFC-e/NF-e, gateway e integração bancária
+  dependem de credenciais e homologações externas e não são simulados.
+- O pacote foi validado estaticamente (estrutura de arquivos e sintaxe JavaScript).
+  Não foi possível executar a migração no seu projeto Supabase nem fazer deploy
+  no seu Netlify a partir deste ambiente. Portanto, a publicação só pode ser
+  considerada concluída depois dos passos acima e dos testes reais.
+
+SUPORTE DE DEPLOY
+O painel continua usando o mesmo login Supabase e a mesma função is_admin().
+
+
+OBSERVAÇÃO SOBRE O DEPLOY
+O ZIP contém os arquivos do site para publicação na Netlify e também o SQL de migração para execução separada no Supabase. A publicação na Netlify NÃO executa o SQL. Publique os arquivos do site na raiz do deploy; execute o SQL no Supabase SQL Editor separadamente, após backup. A migração requer que o schema base existente e a função public.is_admin() estejam presentes.
+
+
+ABERTURA ANIMADA DA MARCA
+Ao abrir o app instalado, aparece uma animação curta com a logo original da LP LAVACAR e a frase “Cuidado que seu carro merece”. A animação é uma tela de abertura dentro do aplicativo. O Android/iOS não permite personalizar a animação nativa do processo de instalação de um PWA.
+
+
+ATUALIZAÇÃO VISUAL V8: a logo LP LAVACAR agora está sem o fundo externo, gira como uma roda e desacelera até parar centralizada; o nome aparece abaixo. Os ícones 192x192 e 512x512 do aplicativo usam a mesma logo. A animação é exibida ao abrir o app (a tela nativa de instalação do Android/iPhone continua sendo controlada pelo sistema operacional).

@@ -1,0 +1,30 @@
+LP LAVA CAR EXPRESS - ATUALIZACAO DO PAINEL
+
+O painel /admin agora possui duas areas:
+- Agendamentos: lista pedidos, dados do cliente/veiculo, servicos, valor e horario.
+- Servicos: mantem o cadastro e a edicao do catalogo.
+
+PUBLICACAO NO NETLIFY
+1. Extraia este ZIP.
+2. Abra a pasta lavacar-site.
+3. Publique o CONTEUDO dessa pasta no mesmo site Netlify agenda-lp-lavacar.
+4. Nao crie um novo site. O endereco permanece https://agenda-lp-lavacar.netlify.app/.
+
+PERMISSOES SUPABASE
+1. Abra o projeto Supabase usado pelo site.
+2. SQL Editor > New query.
+3. Abra o arquivo supabase/ATUALIZAR-PERMISSOES-ADMIN.sql, copie todo o conteudo e execute.
+4. Confirme que o usuario de login ja existe em Authentication > Users e esta cadastrado em public.admins.
+
+USO
+1. Entre em https://agenda-lp-lavacar.netlify.app/admin.
+2. A aba Agendamentos abre primeiro.
+3. Use os filtros para ver pendentes, confirmados, em andamento, concluidos e cancelados.
+4. Atualize o status pelo botao correspondente.
+5. WhatsApp do cliente abre a conversa com uma mensagem pronta. Revise e envie manualmente.
+
+OBSERVACOES
+- A lista carrega os 100 agendamentos mais recentes.
+- O WhatsApp nao envia automaticamente: abre a conversa para voce revisar e tocar em Enviar.
+- O botao WhatsApp usa o telefone informado pelo cliente no pedido.
+- Os dados continuam no Supabase; esta atualizacao nao apaga servicos nem agendamentos.

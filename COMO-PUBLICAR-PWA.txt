@@ -1,0 +1,30 @@
+LP LAVA CAR EXPRESS - VERSÃO PWA INSTALÁVEL
+DOMÍNIO DEFINIDO: https://agenda-lp-lavacar.netlify.app/
+
+O que foi incluído
+- manifest.webmanifest com nome, cores e modo standalone.
+- Ícones PNG 192x192 e 512x512.
+- Service worker para cache básico do app shell e abertura da interface sem conexão.
+- Botão Instalar, exibido pelo navegador somente quando a instalação estiver disponível.
+- Metadados para instalação na tela inicial do iPhone.
+- A lógica de agendamento e a integração Supabase foram preservadas.
+
+PUBLICAÇÃO
+1. Faça backup da pasta atual no servidor.
+2. Extraia o ZIP.
+3. Envie TODO o conteúdo da pasta lavacar-site/lavacar-site para a raiz pública do subdomínio (ou para a pasta do site).
+4. Preserve config.js e a pasta supabase existente, se já estiverem no servidor. O ZIP contém config.js e supabase/schema.sql originais.
+5. Acesse o endereço usando HTTPS. Service workers e instalação exigem HTTPS (exceto localhost).
+6. O manifest já está configurado para https://agenda-lp-lavacar.netlify.app/ . Se publicar em outro domínio futuramente, atualize id, start_url e scope no manifest.webmanifest.
+7. No Android/Chrome, abra o endereço e use o botão Instalar quando aparecer. Se não aparecer, abra o menu ⋮ e procure “Instalar app” ou “Adicionar à tela inicial”.
+8. No iPhone/Safari: Compartilhar > Adicionar à Tela de Início.
+9. Depois da publicação, teste um agendamento real de ponta a ponta.
+
+IMPORTANTE SOBRE OFFLINE
+O PWA consegue abrir a interface básica quando estiver sem internet, mas consultar horários e confirmar agendamentos depende de internet e do Supabase. O service worker NÃO armazena nem simula horários ou reservas.
+
+SOBRE TWA / GOOGLE PLAY
+Este pacote é um PWA instalável. Para gerar um APK/AAB TWA e publicar na Play Store, ainda são necessários: domínio HTTPS definitivo, ID de pacote Android escolhido (ex.: br.com.suaempresa.lavacar), assinatura/chave Android e arquivo assetlinks.json publicado em https://SEU-DOMINIO/.well-known/assetlinks.json com a impressão digital SHA-256 do certificado. Não invente nem reutilize valores: eles são gerados a partir da chave final do app.
+
+SUPABASE
+O arquivo config.js foi mantido como estava no projeto recebido. A chave presente nele é a chave pública/anon publicável usada pelo frontend; nunca coloque service_role no navegador. Não compartilhe publicamente arquivos administrativos ou credenciais privadas.

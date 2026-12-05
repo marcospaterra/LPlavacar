@@ -1,0 +1,31 @@
+{
+  "id": "https://agenda-lp-lavacar.netlify.app/",
+  "name": "LP LAVACAR",
+  "short_name": "LP LAVACAR",
+  "description": "Agendamento de serviços de estética automotiva da LP LAVACAR.",
+  "lang": "pt-BR",
+  "start_url": "https://agenda-lp-lavacar.netlify.app/",
+  "scope": "https://agenda-lp-lavacar.netlify.app/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#080a0e",
+  "theme_color": "#090b10",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

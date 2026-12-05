@@ -1,0 +1,26 @@
+LP LAVA CAR EXPRESS — PREPARAÇÃO PARA TWA / GOOGLE PLAY
+
+DOMÍNIO HTTPS DEFINIDO
+https://agenda-lp-lavacar.netlify.app/
+Manifesto: https://agenda-lp-lavacar.netlify.app/manifest.webmanifest
+
+O site foi configurado como PWA para esse domínio. O pacote ainda NÃO é um APK/AAB e não deve ser enviado à Google Play como se já fosse um app Android.
+
+PARA GERAR O TWA
+1. Publique primeiro o conteúdo da pasta lavacar-site/lavacar-site na raiz publicada do site Netlify (ou faça deploy do projeto mantendo os arquivos na raiz).
+2. Confirme que o manifesto abre no endereço acima e que o site está funcionando em HTTPS.
+3. Escolha e confirme o identificador Android (applicationId), por exemplo: br.com.lplavacar.agenda. O exemplo é uma sugestão, não um identificador registrado.
+4. Em um computador com Node.js, instale/execute o Bubblewrap e inicialize usando o manifesto publicado:
+   npx @bubblewrap/cli init --manifest https://agenda-lp-lavacar.netlify.app/manifest.webmanifest
+5. Revise nome, applicationId, versão, ícones e configurações Android geradas.
+6. Gere a chave de assinatura definitiva e guarde o arquivo keystore e suas senhas em local seguro. Não envie esses segredos ao chat nem os publique no site.
+7. Gere o pacote Android (APK para testes ou AAB para Google Play) com o Bubblewrap.
+8. Pegue a impressão digital SHA-256 do certificado de assinatura FINAL e publique o arquivo assetlinks.json em:
+   https://agenda-lp-lavacar.netlify.app/.well-known/assetlinks.json
+9. Valide a associação Digital Asset Links/TWA antes de distribuir o app.
+
+IMPORTANTE
+- O assetlinks.json não foi criado com valores fictícios: ele depende do applicationId definitivo e da SHA-256 do certificado de assinatura final.
+- Se trocar a chave de assinatura depois, a associação precisará ser atualizada.
+- A interface pode abrir offline, mas horários, Supabase e confirmação de reservas exigem internet.
+- O site publicado foi identificado como LP Lava Car Express e apresenta serviços, agendamento, contato, WhatsApp e horário de funcionamento.
